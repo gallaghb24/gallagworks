@@ -4,9 +4,8 @@ Ben Gallagher's consultancy site (Gallag Works): marketing pages, the AI-readine
 
 The site is being moved off Lovable; plan and progress in `MIGRATION_PLAN.md`.
 
-## Migration ground rules
-- Never merge to `main` before cutover: Lovable syncs from `main`. Work on `migrate-off-lovable` (or branches merged back into it).
-- If Lovable changes `main`, merge `main` into `migrate-off-lovable` straight away.
+## Ground rules
+- Cut over 5 Dec 2026: `main` is production (Cloudflare Workers Builds). Work on branches and merge into `main`.
 - Nothing live changes before cutover. Keep the Lovable backup out of git and project files (leads' personal data).
 
 ## How to work here
