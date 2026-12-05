@@ -42,8 +42,13 @@ Same playbook as emmajanegallagher.com (cut over 5 Dec 2026), but this site is m
 - Ben: Lovable → Cloud → Database → download backup.
 - Claude: restore with the emmajanegallagher restore script (adapted), regenerate one baseline migration, apply the admin-role migration, grant `admin` to Ben's login only (after checking `auth.users` for strangers), sign-up off, compare row counts.
 
+#### Phase 2 progress (Claude, 5 Dec 00:55)
+New project `lnnhastscfziyssyjbqm` ("Gallag Works", eu-west-3). Lovable's five migrations squashed into `20261205000000_baseline_from_lovable.sql`; baseline and admin-role migration applied and recorded. Sign-up off; `site_url` is the preview, allow list includes www. Anon reads of `leads` return nothing. Data copy waits for the Lovable backup.
+
 ### Phase 3: Backend functions (Claude)
 Deploy the five functions to the new project (`supabase functions deploy --use-api`), set `RESEND_API_KEY`, test each one against the preview.
+
+**Done 5 Dec** except the Resend key: all five deployed with `verify_jwt = false` (the new `sb_publishable_` key is not a JWT, so the gateway check would reject the site's calls; none of the functions rely on the caller's identity). `submit-diagnostic` → `get-assessment` tested end to end (test rows deleted).
 
 ### Phase 4: Preview on Cloudflare (Claude via API, or Ben connects the repo once)
 Worker `gallagworks`, Workers Builds on branch `migrate-off-lovable`, build variables `VITE_SUPABASE_*` for the new project.
