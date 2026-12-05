@@ -1,11 +1,15 @@
 {
-  // Static site on Cloudflare Workers (assets only, no Worker script).
+  // Static site on Cloudflare Workers. worker/index.ts only redirects the bare
+  // domain to www; everything else is served from dist/.
   // Workers Builds runs `npm run build`, then `npx wrangler deploy`.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gallagworks",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "single-page-application"
   },
   // Needed by `wrangler preview`, which Workers Builds runs for non-production branches.

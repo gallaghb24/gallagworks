@@ -24,7 +24,8 @@
 //   --dry-run         print the SQL instead of running it
 //   --cron-out <path> where to write the cron job list (default docs/lovable-cron-jobs.md)
 //   --baseline <path> only write the schema as one migration file (no database calls)
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { Archive, parseCopy, copyColumns, sqlLiteral } from "./lib/pgdump-custom.mjs";
 
 const OLD_REF = "ownbxjbqztdtoyupoidr"; // Lovable's project: never a target
@@ -44,7 +45,7 @@ if (!file) {
   process.exit(2);
 }
 if (REF === OLD_REF) throw new Error("refusing to restore into the old Lovable project");
-if (!TOKEN && !DRY) throw new Error("SUPABASE_ACCESS_TOKEN is not set");
+if (!TOKEN && !DRY && !opt("--baseline")) throw new Error("SUPABASE_ACCESS_TOKEN is not set");
 
 const API = `https://api.supabase.com/v1/projects/${REF}`;
 const OLD_URL = `https://${OLD_REF}.supabase.co`;
@@ -304,6 +305,7 @@ function cronList() {
   md += "\n## Commands\n\n";
   for (const r of rows) md += `### ${c(r, "jobname")}\n\n\`\`\`sql\n${redact(c(r, "command")).trim()}\n\`\`\`\n\n`;
   const out = opt("--cron-out", "docs/lovable-cron-jobs.md");
+  mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, md);
   log(`cron jobs: ${rows.length} written to ${out}`);
 }
