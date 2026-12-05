@@ -45,6 +45,9 @@ Same playbook as emmajanegallagher.com (cut over 5 Dec 2026), but this site is m
 #### Phase 2 progress (Claude, 5 Dec 00:55)
 New project `lnnhastscfziyssyjbqm` ("Gallag Works", eu-west-3). Lovable's five migrations squashed into `20261205000000_baseline_from_lovable.sql`; baseline and admin-role migration applied and recorded. Sign-up off; `site_url` is the preview, allow list includes www. Anon reads of `leads` return nothing. Data copy waits for the Lovable backup.
 
+#### Rehearsal data copy (Claude, 5 Dec 01:09)
+Backup made 00:43 UTC. `scripts/restore-backup.mjs` (ported from emmajanegallagher; Lovable ref `ownbxjbqztdtoyupoidr`, target `lnnhastscfziyssyjbqm`, no image URLs, tolerates a backup without storage or cron) restored it with `--wipe`: 4 leads, 4 assessments, 3 contact enquiries, 4,401 analytics events, all counts match. The backup has **no auth users**, so nobody could log into the Lovable admin; an admin login has to be created on the new project and given the `admin` role. Rerun at cutover with a fresh backup: `SUPABASE_ACCESS_TOKEN=… node scripts/restore-backup.mjs <file> --wipe`.
+
 ### Phase 3: Backend functions (Claude)
 Deploy the five functions to the new project (`supabase functions deploy --use-api`), set `RESEND_API_KEY`, test each one against the preview.
 
