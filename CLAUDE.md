@@ -12,7 +12,7 @@ The site is being moved off Lovable; plan and progress in `MIGRATION_PLAN.md`.
 ## How to work here
 - `bun install`; build `npm run build` (writes `dist/`); type check `npx tsc --noEmit -p tsconfig.app.json`.
 - Hosting: Cloudflare Workers static assets (`wrangler.jsonc`, SPA fallback). `npx wrangler dev` serves `dist/` locally.
-- Front-end settings are `VITE_*` build variables (see `.env.example`); `.env` is not committed.
+- Front-end settings are `VITE_*` variables: the public Supabase URL and publishable key are committed in `.env.production` (build variables of the same name override them). Never put a secret in a `VITE_` variable.
 - Backend: Supabase Edge Functions in `supabase/functions/`, deployed with `npx supabase functions deploy <name> --use-api --remote=<ref> --yes`. Secret: `RESEND_API_KEY`.
 - Schema changes are new migrations in `supabase/migrations/`, safe to rerun (`if not exists`, `create or replace`, `drop policy if exists`).
 
