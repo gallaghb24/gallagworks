@@ -2,6 +2,8 @@
 
 **Status: cut over 5 Dec 2026.** gallag.works runs on Cloudflare Workers (production branch `main`) and Supabase `lnnhastscfziyssyjbqm`; Cloudflare DNS active 01:28 UTC, verified 02:29 UTC (pages, apex → www 301, diagnostic submit and results, both emails). Lovable's data was only test entries, so no final backup was needed. Left: delete the Lovable project after a week.
 
+> Everything below is the historical plan, kept for reference. Don't rerun its steps: `restore-backup.mjs --wipe` would replace the live database.
+
 Same playbook as emmajanegallagher.com (cut over 5 Dec 2026), but this site is much smaller: a static React app, four database tables, five small backend functions, and no payments, scheduled jobs or Claude connector.
 
 ## 1. What exists today (checked by Claude, 5 Dec 2026)
